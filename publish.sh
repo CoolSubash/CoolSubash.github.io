@@ -19,17 +19,18 @@ COMMIT=$(git rev-parse HEAD)
 echo "Pushed. Waiting for GitHub Pages to rebuild..."
 
 for _ in $(seq 1 60); do
-  read -r status built_commit < <(gh api "repos/$REPO/pages/builds/latest" \
-    --jq '"\(.status) \(.commit)"' 2>/dev/null || echo "pending none")
-  if [ "$built_commit" = "$COMMIT" ] && [ "$status" = "built" ]; then
+  # The "pages build and deployment" run for this commit is what publishes the site.
+  read -r status conclusion < <(gh run list -R "$REPO" --commit "$COMMIT" -L 1 \
+    --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"' 2>/dev/null || echo "pending none")
+  if [ "$status" = "completed" ] && [ "$conclusion" = "success" ]; then
     # The ?v= part skips any copy your browser cached, so you see the new version now.
     URL="$SITE/?v=$(date +%s)"
     echo "Live: $URL"
     open "$URL"
     exit 0
   fi
-  if [ "$built_commit" = "$COMMIT" ] && [ "$status" = "errored" ]; then
-    echo "The build failed. See https://github.com/$REPO/actions" >&2
+  if [ "$status" = "completed" ]; then
+    echo "The build failed ($conclusion). See https://github.com/$REPO/actions" >&2
     exit 1
   fi
   sleep 5

@@ -19,3 +19,4 @@ exclude:
   - README.md
   - publish.sh
   - assets/photo-original.jpeg
+  - assets/photo-original-2.jpg
