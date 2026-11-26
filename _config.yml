@@ -5,6 +5,8 @@ description: >-
 url: https://coolsubash.github.io
 baseurl: ""
 email: subashneupane2026@gmail.com
+# Contact form messages are delivered here by formsubmit.co.
+contact_form_email: subashneupane2022@gmail.com
 linkedin: https://www.linkedin.com/in/subash-neupane
 github: https://github.com/CoolSubash
 location: Winston-Salem, North Carolina

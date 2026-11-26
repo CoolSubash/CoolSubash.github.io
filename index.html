@@ -1,27 +1,41 @@
 ---
 layout: default
 ---
-<section class="intro">
-  <img class="portrait" src="{{ '/assets/photo.jpg' | relative_url }}" alt="{{ site.title }}" width="168" height="168">
-  <div class="intro-text">
-    <h1>{{ site.title }}</h1>
+<section class="hero">
+  <div class="hero-text">
+    <h1><span class="first-name">Subash</span> Neupane</h1>
     <p class="role">{{ site.headline }}</p>
-    <p class="location">{{ site.location }}</p>
+    <p>
+      I am a Master's student in Computer Science at <strong>Wake Forest University</strong>, after earning my
+      B.S. in Computer Science from <strong>Claflin University</strong> with a 4.0 GPA. As a software engineering
+      intern at <strong>Amazon Web Services</strong> and <strong>Bonterra Tech</strong>, I built authentication
+      services, cloud infrastructure, and AI-powered applications.
+    </p>
+    <p>
+      I am interested in how to make cloud systems secure, observable, and easy to operate, and in turning
+      large language models into dependable tools through retrieval, agents, and careful engineering.
+      <a href="{{ '/about/' | relative_url }}">More about me →</a>
+    </p>
     {% include social-links.html %}
   </div>
-</section>
-
-<section class="bio">
-  <p>
-    I am a Master's student in Computer Science at <strong>Wake Forest University</strong>. As a software
-    engineering intern at <strong>Amazon Web Services</strong> and <strong>Bonterra Tech</strong>, I built
-    authentication services, cloud infrastructure, and AI-powered applications.
-    <a href="{{ '/about/' | relative_url }}">More about me →</a>
-  </p>
+  <figure class="hero-photo">
+    <img src="{{ '/assets/profile.jpg' | relative_url }}" alt="{{ site.title }}" width="290" height="350">
+    <figcaption>{{ site.location }}</figcaption>
+  </figure>
 </section>
 
 <section>
-  <h2>Recent</h2>
+  <h2>Interests</h2>
+  <ul class="tags">
+    <li>Cloud systems &amp; infrastructure as code</li>
+    <li>Identity, authentication &amp; access control</li>
+    <li>Applied AI: RAG, LLM agents, MCP</li>
+    <li>Observability &amp; reliability</li>
+  </ul>
+</section>
+
+<section>
+  <h2>News</h2>
   <ul class="news">
     {%- for item in site.data.news %}
     <li><span class="date">{{ item.date }}</span><span>{{ item.text }}</span></li>

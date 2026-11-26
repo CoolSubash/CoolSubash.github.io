@@ -1,11 +1,91 @@
 ---
 layout: default
 title: Contact
-lead: I'm always happy to talk about cloud systems, applied AI, or research and engineering opportunities.
-description: How to contact Subash Neupane.
+lead: I'm always happy to talk about cloud systems, applied AI, or research and engineering opportunities. Send me a message below.
+description: Send Subash Neupane a message.
 ---
-<section class="contact">
-  <p><a class="button" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-  <p class="location">Based in {{ site.location }}.</p>
-  {% include social-links.html %}
+<section class="contact-grid">
+
+  <form class="contact-form" id="contact-form"
+        action="https://formsubmit.co/{{ site.contact_form_email }}" method="POST">
+    <!-- Used if JavaScript is off: FormSubmit sends people back here afterwards. -->
+    <input type="hidden" name="_next" value="{{ '/contact/?sent=1' | absolute_url }}">
+    <input type="hidden" name="_subject" value="New message from your website">
+    <input type="hidden" name="_template" value="table">
+    <!-- Spam trap: people never see or fill this field. -->
+    <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="100">
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required maxlength="5000"></textarea>
+    </div>
+    <button class="button" type="submit" id="send-button">Send message</button>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <aside class="contact-side">
+    <h3>Elsewhere</h3>
+    <p>Or email me directly at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    {% include social-links.html %}
+    <p class="location">Based in {{ site.location }}.</p>
+  </aside>
+
 </section>
+
+<script>
+  (function () {
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const button = document.getElementById("send-button");
+    // form.name would be the form's own name, so read every field through elements.
+    const field = (name) => form.elements.namedItem(name).value;
+
+    if (new URLSearchParams(location.search).get("sent")) {
+      status.textContent = "Thanks! Your message was sent.";
+      status.className = "form-status ok";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (field("_honey")) return;
+      button.disabled = true;
+      status.className = "form-status";
+      status.textContent = "Sending…";
+      try {
+        const response = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name: field("name"),
+            email: field("email"),
+            message: field("message"),
+            _subject: field("_subject"),
+            _template: "table",
+            _replyto: field("email")
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && String(result.success) === "true") {
+          form.reset();
+          status.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+          status.className = "form-status ok";
+        } else {
+          throw new Error(result.message || "Send failed");
+        }
+      } catch (error) {
+        status.innerHTML = 'Sorry, that didn\'t go through. Please email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.';
+        status.className = "form-status error";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  })();
+</script>
