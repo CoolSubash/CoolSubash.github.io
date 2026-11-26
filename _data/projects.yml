@@ -1,0 +1,43 @@
+# Projects page. featured: true also shows the project on the home page.
+- id: ai-helpdesk-agent
+  name: AI Helpdesk Agent
+  featured: true
+  tagline: AI IT helpdesk with RAG, an MCP server, and an event-driven email worker.
+  summary: >-
+    An AI IT helpdesk that resolves common issues with Amazon Bedrock and retrieval-augmented generation.
+    It includes an ECS-hosted ticketing system on PostgreSQL with RBAC, and a Model Context Protocol server
+    that lets external AI agents search the knowledge base and manage tickets. An event-driven email worker
+    (SES, SQS) classifies incoming email with Bedrock and either replies or opens a ticket; Message-ID keys,
+    a unique constraint, and a dead-letter queue make it idempotent.
+  stack: [Next.js, FastAPI, PostgreSQL, Bedrock, MCP, SQS, ECS]
+  links:
+    - label: Code
+      url: https://github.com/CoolSubash/IT-HELP-DESK
+
+- id: meeting-minutes-bot
+  name: Meeting Minutes Bot
+  featured: true
+  tagline: Recording in, decisions and action items out, on Microsoft Azure.
+  summary: >-
+    Turns a meeting recording into decisions and action items with owners and due dates. A five-stage
+    pipeline runs Azure AI Speech, Azure AI Language, rule-based extraction, Cosmos DB storage, and a
+    neural text-to-speech recap, with each stage traced in Application Insights. Tested and deployed
+    through GitHub Actions.
+  stack: [Python, Flask, Azure AI Speech, Azure AI Language, Cosmos DB, OpenTelemetry]
+  links:
+    - label: Live demo
+      url: https://cs345-minutes-bot-4f7a.azurewebsites.net
+    - label: Code
+      url: https://github.com/CoolSubash/meeting-minutes-bot
+
+- id: homeready-ai
+  name: HomeReady AI
+  featured: false
+  tagline: AI home-buying assistant with personalized financial recommendations.
+  summary: >-
+    An AI home-buying assistant that gives personalized financial recommendations with Amazon Bedrock,
+    served by FastAPI services on Aurora PostgreSQL and deployed with Docker on Amazon ECS.
+  stack: [Next.js, FastAPI, Aurora, Bedrock, Docker]
+  links:
+    - label: Code
+      url: https://github.com/CoolSubash/claflinhomeowner

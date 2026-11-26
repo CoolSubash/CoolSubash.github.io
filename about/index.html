@@ -1,0 +1,61 @@
+---
+layout: default
+title: About
+description: Background, interests, education, skills, and leadership of Subash Neupane.
+---
+<section class="bio">
+  <p>
+    I am a Master's student in Computer Science at <strong>Wake Forest University</strong>, after earning my
+    B.S. in Computer Science from <strong>Claflin University</strong> with a 4.0 GPA. As a software engineering
+    intern at <strong>Amazon Web Services</strong> and <strong>Bonterra Tech</strong>, I built authentication
+    services, cloud infrastructure, and AI-powered applications.
+  </p>
+  <p>
+    I am interested in how to make cloud systems secure, observable, and easy to operate, and in turning
+    large language models into dependable tools through retrieval, agents, and careful engineering.
+  </p>
+</section>
+
+<section>
+  <h2>Interests</h2>
+  <ul class="tags">
+    <li>Cloud systems &amp; infrastructure as code</li>
+    <li>Identity, authentication &amp; access control</li>
+    <li>Applied AI: RAG, LLM agents, MCP</li>
+    <li>Observability &amp; reliability</li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  {%- for e in site.data.education %}
+  <article class="entry">
+    <div class="entry-meta"><span>{{ e.dates }}</span><span>{{ e.location }}</span></div>
+    <div class="entry-body">
+      <h3>{{ e.school }}</h3>
+      <p class="sub">{{ e.degree }}</p>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    {%- for s in site.data.skills %}
+    <dt>{{ s.label }}</dt><dd>{{ s.items }}</dd>
+    {%- endfor %}
+  </dl>
+</section>
+
+<section id="leadership">
+  <h2>Leadership</h2>
+  <article class="entry">
+    <div class="entry-meta"><span>Aug 2023 – May 2024</span><span>Claflin University</span></div>
+    <div class="entry-body">
+      <h3>Google Developer Student Club</h3>
+      <p class="sub">Founder &amp; President</p>
+      <ul><li>Founded and led a developer community of 50+ members, running weekly React and full-stack workshops.</li></ul>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,9 @@
+# "Recent" list on the home page. Newest first. HTML is allowed in text.
+- date: Nov 2026
+  text: Built <a href="/projects/#meeting-minutes-bot">Meeting Minutes Bot</a>, a speech-to-minutes pipeline on Microsoft Azure with end-to-end tracing.
+- date: Jun 2026
+  text: Joined <strong>Bonterra Tech</strong> in Austin as a Software Engineer Intern.
+- date: May 2026
+  text: Graduated from <strong>Claflin University</strong> with a B.S. in Computer Science (GPA 4.0).
+- date: May 2025
+  text: Joined <strong>Amazon Web Services</strong> in Seattle as a Software Engineer Intern.

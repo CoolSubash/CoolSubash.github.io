@@ -1,0 +1,19 @@
+title: Subash Neupane
+description: >-
+  M.S. Computer Science student at Wake Forest University and software engineer
+  working on cloud systems, identity and access, and applied AI.
+url: https://coolsubash.github.io
+baseurl: ""
+email: subashneupane2026@gmail.com
+linkedin: https://www.linkedin.com/in/subash-neupane
+github: https://github.com/CoolSubash
+location: Winston-Salem, North Carolina
+headline: M.S. Computer Science · Wake Forest University
+
+# Pages end in a slash: /about/, /projects/ ...
+permalink: pretty
+
+exclude:
+  - README.md
+  - publish.sh
+  - assets/photo-original.jpeg

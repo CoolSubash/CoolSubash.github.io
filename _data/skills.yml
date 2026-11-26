@@ -1,0 +1,10 @@
+- label: Cloud
+  items: AWS (Lambda, ECS, API Gateway, Route 53, DynamoDB, RDS, SQS, IAM, Bedrock), Microsoft Azure
+- label: DevOps
+  items: Docker, Kubernetes, Terraform, AWS CDK, CI/CD, Sentry, Git
+- label: Languages
+  items: Python, TypeScript, JavaScript, Java, SQL, HTML/CSS
+- label: Frameworks
+  items: React, Next.js, Node.js, Fastify, FastAPI, Flask, PostgreSQL, MongoDB
+- label: AI & Testing
+  items: LLMs, RAG, MCP, Vitest, Playwright

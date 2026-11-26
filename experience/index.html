@@ -1,0 +1,22 @@
+---
+layout: default
+title: Experience
+lead: Software engineering internships in cloud infrastructure, identity, and applied AI.
+description: Software engineering experience of Subash Neupane at Bonterra Tech, Amazon Web Services, and AgFirst.
+---
+<section>
+  {%- for job in site.data.experience %}
+  <article class="entry">
+    <div class="entry-meta"><span>{{ job.dates }}</span><span>{{ job.location }}</span></div>
+    <div class="entry-body">
+      <h3>{{ job.company }}</h3>
+      <p class="sub">{{ job.role }}</p>
+      <ul>
+        {%- for b in job.bullets %}
+        <li>{{ b }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </article>
+  {%- endfor %}
+</section>

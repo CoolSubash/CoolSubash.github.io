@@ -1,0 +1,28 @@
+# Experience page. Newest first.
+- company: Bonterra Tech LLC
+  role: Software Engineer Intern
+  dates: Jun – Aug 2026
+  location: Austin, TX
+  bullets:
+    - Built an AI-powered talent management platform (Next.js, TypeScript, Fastify, PostgreSQL) supporting workforce planning for 1,000 employees, with role-based access control across 3+ roles.
+    - Engineered a bulk ingestion pipeline for CSV and document uploads that extracts performance and potential criteria, cutting employee import time from 4–5 minutes to 30 seconds (~90% faster).
+    - Integrated LLMs to generate assessment summaries, manager feedback, and development plans.
+    - Built CI/CD gated by Vitest and Playwright tests, and provisioned AWS infrastructure (containers, load balancing, RDS, IAM, secrets) as code with AWS CDK.
+
+- company: Amazon Web Services
+  role: Software Engineer Intern
+  dates: May – Aug 2025
+  location: Seattle, WA
+  bullets:
+    - Built the Identity Delegator Service in Java with multi-mode authentication across Amazon Midway, Amazon Cognito, and JWT, giving internal and external users secure access to Salesforce resources through one service.
+    - Implemented an API Gateway Lambda authorizer that validates JWTs, resolves principal IDs, and generates IAM policies for fine-grained access control.
+    - Designed a DynamoDB-backed authorization cache that removed repeated identity-provider lookups, cutting latency.
+    - Migrated service infrastructure from US West to US East and added observability across 5+ microservices.
+
+- company: AgFirst Farm Credit Bank
+  role: Information HR Technology Systems Intern
+  dates: May – Aug 2024
+  location: Columbia, SC
+  bullets:
+    - Integrated Oracle VBCS apps with Oracle Fusion Cloud HR modules and external systems through REST APIs.
+    - Turned HR stakeholder requirements into technical specifications and shipped integrations in Agile Scrum sprints.

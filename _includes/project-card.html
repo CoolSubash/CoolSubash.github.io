@@ -1,0 +1,17 @@
+{%- assign p = include.project -%}
+<article class="project" id="{{ p.id }}">
+  <div class="project-head">
+    <h3>{{ p.name }}</h3>
+    <div class="project-links">
+      {%- for link in p.links %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- if include.short %}
+  <p>{{ p.tagline }} <a href="{{ '/projects/' | relative_url }}#{{ p.id }}">More</a></p>
+  {%- else %}
+  <p>{{ p.summary }}</p>
+  {%- endif %}
+  <ul class="stack">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+</article>
